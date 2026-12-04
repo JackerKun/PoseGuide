@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>PoseGuide · 人像摆姿库</title>
+  <script>
+    const old = new URLSearchParams(location.search);
+    const next = new URLSearchParams();
+    const master = old.get('master');
+    const portfolio = old.get('portfolio');
+    if (master) next.set('master', master);
+    if (master && portfolio) next.set('portfolio', master + '/' + portfolio);
+    if (old.has('style')) next.set('studyStyle', old.get('style'));
+    if (old.get('q')) next.set('q', old.get('q'));
+    if (!next.toString()) next.set('q', old.get('view') === 'styles' ? '人像风格' : '作品集');
+    location.replace('index.html?' + next.toString());
+  </script>
+</head>
+<body><a href="index.html">前往姿势图墙</a></body>
+</html>

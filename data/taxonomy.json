@@ -1,0 +1,264 @@
+{
+  "version": 1,
+  "peopleCount": {
+    "label": "人数",
+    "multi": false,
+    "values": {
+      "1": { "label": "单人", "order": 10 },
+      "2": { "label": "双人", "order": 20 },
+      "3": { "label": "三人", "order": 30 },
+      "group": { "label": "多人（4 人及以上）", "order": 35 },
+      "4": { "label": "四人", "order": 40 },
+      "5": { "label": "五人", "order": 50 },
+      "6": { "label": "六人", "order": 60 }
+    }
+  },
+  "posture": {
+    "label": "姿态",
+    "multi": false,
+    "values": {
+      "standing": { "label": "站姿", "order": 10 },
+      "sitting": { "label": "坐姿", "order": 20 },
+      "walking": { "label": "行走/动态", "order": 30 },
+      "leaning": { "label": "倚靠", "order": 40 },
+      "squatting": { "label": "蹲姿", "order": 50 },
+      "kneeling": { "label": "跪姿", "order": 60 },
+      "lying": { "label": "躺姿", "order": 70 },
+      "jumping": { "label": "跳跃", "order": 80 }
+    }
+  },
+  "shotType": {
+    "label": "景别",
+    "multi": false,
+    "values": {
+      "full": { "label": "全身", "order": 10 },
+      "threeQuarter": { "label": "七分身", "order": 20 },
+      "half": { "label": "半身", "order": 30 },
+      "closeup": { "label": "特写", "order": 40 },
+      "detail": { "label": "局部", "order": 50 }
+    }
+  },
+  "composition": {
+    "label": "构图",
+    "multi": true,
+    "values": {
+      "horizontal": { "label": "横构图", "group": "画幅", "order": 10 },
+      "vertical": { "label": "竖构图", "group": "画幅", "order": 20 },
+      "centered": { "label": "居中", "group": "位置与留白", "order": 40 },
+      "thirds": { "label": "三分构图", "group": "位置与留白", "order": 50 },
+      "negativeSpace": { "label": "留白", "group": "位置与留白", "order": 60 },
+      "frame": { "label": "框景", "group": "位置与留白", "order": 70 },
+      "symmetry": { "label": "对称", "group": "人物排列", "order": 80 },
+      "diagonal": { "label": "对角线", "group": "人物排列", "order": 90 },
+      "triangle": { "label": "三角形", "group": "人物排列", "order": 100 },
+      "layered": { "label": "高低层次", "group": "人物排列", "order": 110 },
+      "parallel": { "label": "并排", "group": "人物排列", "order": 120 }
+    }
+  },
+  "cameraAngle": {
+    "label": "机位",
+    "multi": false,
+    "values": {
+      "eye": { "label": "平视", "order": 10 },
+      "low": { "label": "仰拍", "order": 20 },
+      "high": { "label": "俯拍", "order": 30 },
+      "dutch": { "label": "斜角", "order": 40 }
+    }
+  },
+  "orientation": {
+    "label": "朝向",
+    "multi": false,
+    "values": {
+      "front": { "label": "正面", "order": 10 },
+      "threeQuarter": { "label": "四分之三侧", "order": 20 },
+      "side": { "label": "侧面", "order": 30 },
+      "back": { "label": "背面", "order": 40 }
+    }
+  },
+  "difficulty": {
+    "label": "难度",
+    "multi": false,
+    "values": {
+      "1": { "label": "素人可做", "order": 10 },
+      "2": { "label": "需要引导", "order": 20 },
+      "3": { "label": "需要表现力", "order": 30 }
+    }
+  },
+  "peopleType": {
+    "label": "人物关系",
+    "multi": true,
+    "values": {
+      "solo": { "label": "单人", "order": 10 },
+      "couple": { "label": "情侣", "order": 20 },
+      "friends": { "label": "朋友/闺蜜", "order": 30 },
+      "family": { "label": "家庭", "order": 40 },
+      "colleagues": { "label": "同事", "order": 45 },
+      "group": { "label": "团体", "order": 50 },
+      "kids": { "label": "儿童", "order": 60 }
+    }
+  },
+  "scene": {
+    "label": "场景",
+    "multi": true,
+    "values": {
+      "indoor_studio": { "label": "棚拍", "order": 10 },
+      "indoor_home": { "label": "居家", "order": 20 },
+      "cafe": { "label": "咖啡馆", "order": 30 },
+      "hotel": { "label": "酒店/民宿", "order": 40 },
+      "street": { "label": "街拍", "order": 50 },
+      "park": { "label": "公园", "order": 60 },
+      "nature": { "label": "自然野外", "order": 70 },
+      "seaside": { "label": "海边", "order": 80 },
+      "urban": { "label": "城市建筑", "order": 90 },
+      "ruin": { "label": "废墟/工业", "order": 100 },
+      "station": { "label": "车站/地铁", "order": 110 },
+      "car": { "label": "车内", "order": 120 },
+      "rooftop": { "label": "天台", "order": 130 },
+      "stair": { "label": "楼梯", "order": 140 },
+      "wall": { "label": "纯色墙", "order": 150 },
+      "classicalGarden": { "label": "古典园林", "order": 160 },
+      "oldTown": { "label": "古城巷道", "order": 170 },
+      "bookstore": { "label": "书店/书房", "order": 180 },
+      "greenhouse": { "label": "温室花房", "order": 190 },
+      "theater": { "label": "剧院", "order": 200 },
+      "banquet": { "label": "宴会厅", "order": 210 },
+      "museum": { "label": "展馆", "order": 220 },
+      "workshop": { "label": "手作工坊", "order": 230 },
+      "market": { "label": "市集", "order": 240 },
+      "snowfield": { "label": "雪地", "order": 250 },
+      "trail": { "label": "林间步道", "order": 260 },
+      "gym": { "label": "训练场馆", "order": 270 }
+    }
+  },
+  "clothing": {
+    "label": "服装",
+    "multi": true,
+    "values": {
+      "hanfu": { "label": "汉服", "group": "中式服装", "order": 101 },
+      "songHanfu": { "label": "宋制汉服", "group": "中式服装", "order": 102 },
+      "mingHanfu": { "label": "明制汉服", "group": "中式服装", "order": 103 },
+      "tangHanfu": { "label": "唐风汉服", "group": "中式服装", "order": 104 },
+      "mamian": { "label": "马面裙", "group": "中式服装", "order": 105 },
+      "qipao": { "label": "旗袍", "group": "中式服装", "order": 106 },
+      "chineseModern": { "label": "新中式", "group": "中式服装", "order": 107 },
+      "tangJacket": { "label": "唐装", "group": "中式服装", "order": 108 },
+      "casual": { "label": "休闲装", "group": "日常与户外", "order": 201 },
+      "shirt": { "label": "衬衫", "group": "日常与户外", "order": 202 },
+      "knit": { "label": "针织", "group": "日常与户外", "order": 203 },
+      "denim": { "label": "牛仔", "group": "日常与户外", "order": 204 },
+      "dress": { "label": "连衣裙", "group": "日常与户外", "order": 205 },
+      "skirt": { "label": "半身裙", "group": "日常与户外", "order": 206 },
+      "linen": { "label": "亚麻", "group": "日常与户外", "order": 207 },
+      "vacation": { "label": "度假装", "group": "日常与户外", "order": 208 },
+      "preppy": { "label": "学院风", "group": "日常与户外", "order": 209 },
+      "streetwear": { "label": "街头机能", "group": "日常与户外", "order": 210 },
+      "workwear": { "label": "工装", "group": "日常与户外", "order": 211 },
+      "trench": { "label": "风衣", "group": "日常与户外", "order": 212 },
+      "woolCoat": { "label": "羊毛大衣", "group": "日常与户外", "order": 213 },
+      "rainwear": { "label": "雨衣", "group": "日常与户外", "order": 214 },
+      "outdoor": { "label": "户外服", "group": "日常与户外", "order": 215 },
+      "sport": { "label": "运动服", "group": "日常与户外", "order": 216 },
+      "dance": { "label": "舞蹈练功服", "group": "日常与户外", "order": 217 },
+      "suit": { "label": "西装", "group": "正式与礼服", "order": 301 },
+      "business": { "label": "通勤装", "group": "正式与礼服", "order": 302 },
+      "bridal": { "label": "婚纱", "group": "正式与礼服", "order": 303 },
+      "evening": { "label": "晚礼服", "group": "正式与礼服", "order": 304 },
+      "velvet": { "label": "丝绒", "group": "正式与礼服", "order": 305 }
+    }
+  },
+  "style": {
+    "label": "风格",
+    "multi": true,
+    "values": {
+      "natural": { "label": "自然", "order": 10 },
+      "cinematic": { "label": "电影感", "order": 20 },
+      "fresh": { "label": "清透/日系", "order": 30 },
+      "retro": { "label": "复古", "order": 40 },
+      "minimal": { "label": "极简", "order": 50 },
+      "sexy": { "label": "性感", "order": 60 },
+      "editorial": { "label": "杂志感", "order": 70 },
+      "dark": { "label": "暗调", "order": 80 },
+      "cute": { "label": "甜美", "order": 90 },
+      "luxury": { "label": "高级感", "order": 100 },
+      "documentary": { "label": "纪实", "order": 110 },
+      "sporty": { "label": "运动", "order": 120 }
+    }
+  },
+  "mood": {
+    "label": "情绪",
+    "multi": true,
+    "values": {
+      "warm": { "label": "温暖", "order": 10 },
+      "cool": { "label": "清冷", "order": 20 },
+      "romantic": { "label": "浪漫", "order": 30 },
+      "lonely": { "label": "孤独/疏离", "order": 40 },
+      "energetic": { "label": "活力", "order": 50 },
+      "elegant": { "label": "优雅", "order": 60 },
+      "mysterious": { "label": "神秘", "order": 70 },
+      "playful": { "label": "俏皮", "order": 80 }
+    }
+  },
+  "props": {
+    "label": "道具",
+    "multi": true,
+    "values": {
+      "none": { "label": "无道具", "order": 10 },
+      "hat": { "label": "帽子", "order": 20 },
+      "coffee": { "label": "咖啡杯", "order": 30 },
+      "book": { "label": "书本", "order": 40 },
+      "flower": { "label": "花", "order": 50 },
+      "chair": { "label": "椅子", "order": 60 },
+      "bicycle": { "label": "自行车", "order": 70 },
+      "umbrella": { "label": "雨伞", "order": 80 },
+      "mirror": { "label": "镜子", "order": 90 },
+      "fabric": { "label": "纱/布料", "order": 100 }
+    }
+  },
+  "lighting": {
+    "label": "光线",
+    "multi": true,
+    "values": {
+      "daylight": { "label": "自然光", "order": 10 },
+      "backlight": { "label": "逆光", "order": 20 },
+      "window": { "label": "窗光", "order": 30 },
+      "goldenHour": { "label": "黄金时刻", "order": 40 },
+      "neon": { "label": "霓虹/夜景", "order": 50 },
+      "studio": { "label": "棚灯", "order": 60 },
+      "silhouette": { "label": "剪影", "order": 70 },
+      "overcast": { "label": "阴天柔光", "order": 80 }
+    }
+  },
+  "season": {
+    "label": "季节",
+    "multi": true,
+    "values": {
+      "spring": { "label": "春", "order": 10 },
+      "summer": { "label": "夏", "order": 20 },
+      "autumn": { "label": "秋", "order": 30 },
+      "winter": { "label": "冬", "order": 40 }
+    }
+  },
+  "timeOfDay": {
+    "label": "时段",
+    "multi": true,
+    "values": {
+      "morning": { "label": "清晨", "order": 10 },
+      "noon": { "label": "白天", "order": 20 },
+      "sunset": { "label": "日落", "order": 30 },
+      "night": { "label": "夜晚", "order": 40 }
+    }
+  },
+  "bodyFocus": {
+    "label": "身材重点",
+    "multi": true,
+    "values": {
+      "face": { "label": "脸部", "order": 10 },
+      "shoulders": { "label": "肩颈", "order": 20 },
+      "waist": { "label": "腰线", "order": 30 },
+      "longLegs": { "label": "显腿长", "order": 40 },
+      "hands": { "label": "手部", "order": 50 },
+      "back": { "label": "背部", "order": 60 },
+      "silhouette": { "label": "剪影轮廓", "order": 70 }
+    }
+  }
+}

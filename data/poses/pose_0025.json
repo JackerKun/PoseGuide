@@ -1,0 +1,318 @@
+{
+  "schemaVersion": 1,
+  "id": "pose_0025",
+  "slug": "pg-0025",
+  "title": "锁骨特写",
+  "summary": "稍微耸肩再放松，肩膀往后打开，锁骨和颈部线条就出来了。",
+  "peopleCount": 1,
+  "peopleType": [
+    "solo"
+  ],
+  "posture": "standing",
+  "shotType": "detail",
+  "cameraAngle": "eye",
+  "orientation": "threeQuarter",
+  "difficulty": 2,
+  "scene": [
+    "indoor_studio",
+    "wall"
+  ],
+  "style": [
+    "minimal",
+    "sexy"
+  ],
+  "mood": [
+    "elegant",
+    "mysterious"
+  ],
+  "props": [
+    "none"
+  ],
+  "lighting": [
+    "window",
+    "studio"
+  ],
+  "bodyFocus": [
+    "shoulders",
+    "face"
+  ],
+  "tips": [
+    {
+      "part": "shoulder",
+      "text": "肩膀往后打开再放松下沉"
+    },
+    {
+      "part": "head",
+      "text": "下巴略抬，拉长颈部"
+    },
+    {
+      "part": "arm",
+      "text": "手臂放松，别夹紧"
+    }
+  ],
+  "camera": {
+    "focalLength": "85mm",
+    "aperture": "f/2.2",
+    "height": "锁骨高度",
+    "distance": "0.8m"
+  },
+  "framing": {
+    "headroom": 0.1,
+    "footRoom": 0,
+    "horizon": 0.5,
+    "subjectRatio": 0.95
+  },
+  "keywords": [
+    "锁骨",
+    "肩颈",
+    "局部",
+    "高级感"
+  ],
+  "relatedIds": [
+    "pose_0243",
+    "pose_0244"
+  ],
+  "images": {
+    "thumb": {
+      "src": "assets/img/pose_0025/portrait-ai-thumb.webp",
+      "w": 480,
+      "h": 640
+    },
+    "medium": {
+      "src": "assets/img/pose_0025/portrait-ai.webp",
+      "w": 960,
+      "h": 1280
+    },
+    "full": {
+      "src": "assets/img/pose_0025/portrait-ai.webp",
+      "w": 960,
+      "h": 1280
+    },
+    "placeholder": "#e9e3da"
+  },
+  "aspectRatio": 0.75,
+  "skeleton": {
+    "version": 1,
+    "space": "person-bbox",
+    "bboxAspect": 0.2146,
+    "mirrored": false,
+    "points": [
+      [
+        0.497,
+        0.0222,
+        0,
+        0.92
+      ],
+      [
+        0.5467,
+        0.0036,
+        0,
+        0.92
+      ],
+      [
+        0.5874,
+        0.0045,
+        0,
+        0.92
+      ],
+      [
+        0.6275,
+        0.0055,
+        0,
+        0.92
+      ],
+      [
+        0.466,
+        0.0017,
+        0,
+        0.92
+      ],
+      [
+        0.4253,
+        0.0009,
+        0,
+        0.92
+      ],
+      [
+        0.3852,
+        0,
+        0,
+        0.92
+      ],
+      [
+        0.6737,
+        0.0153,
+        0,
+        0.82
+      ],
+      [
+        0.3304,
+        0.0075,
+        0,
+        0.82
+      ],
+      [
+        0.53,
+        0.0383,
+        0,
+        0.92
+      ],
+      [
+        0.4492,
+        0.0365,
+        0,
+        0.92
+      ],
+      [
+        0.8149,
+        0.153,
+        0,
+        0.97
+      ],
+      [
+        0.1851,
+        0.1618,
+        0,
+        0.97
+      ],
+      [
+        0.9469,
+        0.3318,
+        0,
+        0.97
+      ],
+      [
+        0.0531,
+        0.3318,
+        0,
+        0.97
+      ],
+      [
+        0.9368,
+        0.4517,
+        0,
+        0.97
+      ],
+      [
+        0.0632,
+        0.4517,
+        0,
+        0.97
+      ],
+      [
+        0.8683,
+        0.4798,
+        0,
+        0.85
+      ],
+      [
+        0.1317,
+        0.4798,
+        0,
+        0.85
+      ],
+      [
+        1,
+        0.4847,
+        0,
+        0.85
+      ],
+      [
+        0,
+        0.4847,
+        0,
+        0.85
+      ],
+      [
+        0.8698,
+        0.4624,
+        0,
+        0.85
+      ],
+      [
+        0.1302,
+        0.4624,
+        0,
+        0.85
+      ],
+      [
+        0.7438,
+        0.4844,
+        0,
+        0.97
+      ],
+      [
+        0.2562,
+        0.4844,
+        0,
+        0.97
+      ],
+      [
+        0.7539,
+        0.7242,
+        0,
+        0.97
+      ],
+      [
+        0.2461,
+        0.7242,
+        0,
+        0.97
+      ],
+      [
+        0.7285,
+        0.9804,
+        0,
+        0.97
+      ],
+      [
+        0.2715,
+        0.9804,
+        0,
+        0.97
+      ],
+      [
+        0.6879,
+        1,
+        0,
+        0.88
+      ],
+      [
+        0.2308,
+        1,
+        0,
+        0.88
+      ],
+      [
+        0.8301,
+        1,
+        0,
+        0.88
+      ],
+      [
+        0.373,
+        1,
+        0,
+        0.88
+      ]
+    ]
+  },
+  "license": "ai-generated",
+  "credit": "PoseGuide · AI 生成的人像",
+  "releaseOnFile": false,
+  "aiGenerated": true,
+  "createdAt": "2026-11-29T10:00:00+08:00",
+  "updatedAt": "2026-11-30T03:17:53.007Z",
+  "stats": {
+    "fav": 0,
+    "views": 0
+  },
+  "imageSkeleton": {
+    "viewBox": "0 0 480 640",
+    "d": "M345 148L279 333M279 333L429 372M279 333L88 371M345 148h0.8M279 333h0.8M429 372h0.8M88 371h0.8"
+  },
+  "composition": [
+    "vertical",
+    "centered"
+  ]
+}

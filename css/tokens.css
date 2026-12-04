@@ -1,0 +1,76 @@
+/* 设计变量：颜色 / 间距 / 圆角 / 层级。只改这个文件就能整体换肤。 */
+:root {
+  color-scheme: light;
+
+  --bg: #ffffff;
+  --bg-elev: #ffffff;
+  --bg-elev-2: #f3f5f7;
+  --bg-elev-3: #e7ebef;
+  --line: #dfe3e8;
+  --line-strong: #c5cbd3;
+  --text: #20242a;
+  --text-dim: #424c59;
+  --text-faint: #5e6976;
+  --accent: #895617;
+  --accent-soft: #f9efe1;
+  --accent-ink: #ffffff;
+  --good: #096044;
+  --warn: #84520c;
+  --bad: #a4262d;
+
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+
+  --radius-xs: 6px;
+  --radius-s: 10px;
+  --radius-m: 14px;
+  --radius-l: 22px;
+  --radius-pill: 999px;
+
+  --header-h: 58px;
+  --tabbar-h: 60px;
+  --tabbar-space: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px));
+  --sidebar-w: 268px;
+
+  --shadow-1: 0 2px 8px rgba(32, 36, 42, 0.10);
+  --shadow-2: 0 12px 40px rgba(32, 36, 42, 0.16);
+
+  --font: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --font-num: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
+
+  --dur: 180ms;
+  --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+:root[data-theme="dark"], .coach-stage {
+  color-scheme: dark;
+
+  --bg: #0e0f11;
+  --bg-elev: #16181b;
+  --bg-elev-2: #1e2125;
+  --bg-elev-3: #262a2f;
+
+  --line: rgba(255, 255, 255, 0.09);
+  --line-strong: rgba(255, 255, 255, 0.18);
+
+  --text: #f3f0ea;
+  --text-dim: #aaa49b;
+  --text-faint: #726c64;
+
+  --accent: #e8b06a;
+  --accent-soft: rgba(232, 176, 106, 0.16);
+  --accent-ink: #1a1206;
+
+  --good: #4cc38a;
+  --warn: #e7b44a;
+  --bad: #ef6a5f;
+
+  --shadow-1: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-2: 0 12px 40px rgba(0, 0, 0, 0.45);
+}

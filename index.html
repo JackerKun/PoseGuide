@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>PoseGuide · 人像摆姿库</title>
+  <meta name="description" content="摄影师的人像姿势库：17 个维度的多条件检索、拍摄清单、摄像头实时姿势教练。" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml" />
+  <script src="js/core/theme.js"></script>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/viewer.css" />
+  <link rel="stylesheet" href="css/studies.css" />
+  <link rel="modulepreload" href="js/app.js" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="logo"><span class="dot"></span><span class="full">PoseGuide</span></div>
+
+    <form class="search" id="search-form" role="search" autocomplete="off">
+      <span class="search-mark" aria-hidden="true"></span>
+      <input id="q" type="search" name="q" placeholder="搜姿势、摄影师、作品或风格"
+             aria-label="搜索姿势、摄影师、作品或风格" enterkeyhint="search" />
+      <button class="icon-btn" id="btn-random" type="button" title="帮我挑一个" aria-label="随机挑一个姿势">🎲</button>
+    </form>
+
+    <button class="icon-btn" id="btn-filter" type="button" aria-controls="filter-panel"
+            aria-expanded="false" title="筛选" aria-label="打开筛选">☰</button>
+  </header>
+
+  <div id="chips" class="chips" aria-live="polite"></div>
+
+  <main class="layout">
+    <aside id="filter-panel" class="filter-panel" aria-labelledby="filter-title"></aside>
+
+    <section class="results">
+      <div class="gallery-toolbar" tabindex="-1">
+        <div class="result-meta">
+          <div class="result-summary">
+            <span id="meta-count" aria-live="polite">加载中…</span>
+            <button id="btn-clear-results" type="button" aria-label="清空筛选" hidden>清空</button>
+          </div>
+          <div class="result-actions">
+            <div class="result-tools">
+              <div class="tool-field">
+                <label for="sort">排序</label>
+                <select id="sort" class="chip" aria-label="排序方式">
+                  <option value="random" selected>随机</option>
+                  <option value="rel">相关度</option>
+                  <option value="new">最新</option>
+                  <option value="easy">素人优先</option>
+                </select>
+              </div>
+              <div class="tool-field">
+                <label for="btn-skel">骨架</label>
+                <select id="btn-skel" class="chip" aria-label="骨架显示">
+                  <option value="off">隐藏骨架</option>
+                  <option value="overlay">叠加骨架</option>
+                  <option value="only">纯骨架</option>
+                </select>
+              </div>
+              <div class="tool-field">
+                <label for="theme">主题</label>
+                <select id="theme" class="chip" data-theme-select aria-label="颜色主题">
+                  <option value="light">白色</option>
+                  <option value="dark">深色</option>
+                  <option value="system">跟随系统</option>
+                </select>
+              </div>
+              <button id="btn-photo" class="chip" type="button" aria-pressed="false" hidden>AI 样片</button>
+            </div>
+            <button id="btn-size" class="chip" type="button" aria-label="大图浏览" aria-pressed="false" disabled>大图</button>
+            <button id="btn-display" class="chip" type="button" aria-haspopup="dialog" aria-controls="display-panel" disabled>显示</button>
+          </div>
+        </div>
+        <nav id="quick-filters" class="quick-filters" aria-label="快速筛选"></nav>
+      </div>
+
+      <section id="photo-archive" class="photo-archive" aria-labelledby="photo-archive-title" hidden>
+        <h2 id="photo-archive-title"></h2>
+        <p id="photo-archive-description" class="dim" hidden></p>
+        <a id="photo-archive-source" class="study-source-link" target="_blank" rel="noopener noreferrer" hidden></a>
+        <div id="photo-archive-types" role="group" aria-label="档案类别"></div>
+      </section>
+      <div id="grid" class="grid"></div>
+      <div id="sentinel" class="sentinel"></div>
+      <div id="empty" class="empty" hidden></div>
+      <button id="back-to-top" class="back-to-top" type="button" aria-label="回到顶部" title="回到顶部" hidden></button>
+    </section>
+  </main>
+
+  <nav class="tabbar" aria-label="主导航">
+    <a href="index.html" data-tab="all"><span class="ico">◫</span>浏览</a>
+    <button id="btn-filter-bottom" type="button" aria-controls="filter-panel" aria-expanded="false"><span class="ico" aria-hidden="true">☷</span><span id="filter-label">筛选</span></button>
+    <a href="index.html?view=fav" data-tab="fav"><span class="ico">♥</span>收藏</a>
+    <a href="reader.html" data-tab="reader"><span class="ico">☰</span>清单</a>
+    <a href="coach.html" data-tab="coach"><span class="ico">◎</span>教练</a>
+  </nav>
+
+  <div class="backdrop" id="backdrop"></div>
+  <dialog id="display-panel" class="display-panel" aria-labelledby="display-title">
+    <header><h2 id="display-title">显示设置</h2></header>
+    <div class="display-tools" id="display-tools"></div>
+    <footer>
+      <button class="btn ghost" id="display-random" type="button">随机挑一张</button>
+      <button class="btn primary" id="display-done" type="button" autofocus>完成</button>
+    </footer>
+  </dialog>
+  <section id="photo-preview" class="photo-preview" role="dialog" aria-labelledby="photo-preview-title" hidden>
+    <div class="photo-viewport" tabindex="0" aria-label="照片。原大小时左右滑动或用方向键切换；可双指缩放">
+      <div class="photo-preview-figure">
+        <img class="photo-preview-image" alt="" draggable="false" />
+      </div>
+      <p class="photo-preview-status" role="status" hidden></p>
+    </div>
+    <footer class="photo-controls">
+      <div class="photo-meta">
+        <div class="photo-caption">
+          <h2 id="photo-preview-title"></h2>
+          <span data-photo-position aria-live="polite"></span>
+        </div>
+        <div class="photo-zoom-controls" role="group" aria-label="照片缩放">
+          <button class="tool-icon icon-minus" data-photo-smaller type="button" aria-label="缩小" title="缩小"></button>
+          <button class="tool-icon icon-fit" data-photo-reset type="button" aria-label="适应屏幕" title="适应屏幕"></button>
+          <button class="tool-icon icon-plus" data-photo-larger type="button" aria-label="放大" title="放大"></button>
+        </div>
+      </div>
+      <div class="photo-control-line">
+        <div class="photo-actions" role="group" aria-label="当前照片操作">
+          <button class="tool-icon icon-back" data-photo-back-bottom type="button" aria-label="返回" title="返回"></button>
+          <button class="tool-icon icon-bone" data-photo-skeleton type="button" aria-label="显示骨架" title="骨架" aria-pressed="false"></button>
+          <button class="tool-icon icon-heart" data-photo-fav type="button" aria-label="收藏" aria-pressed="false"></button>
+          <button class="tool-icon icon-list" data-photo-list type="button" aria-label="拍摄清单" aria-pressed="false"></button>
+          <button class="tool-icon icon-info" data-photo-details type="button" aria-label="查看姿势详情" title="查看姿势详情"></button>
+        </div>
+        <div class="photo-pager" role="group" aria-label="照片翻页">
+          <button class="tool-icon icon-prev" data-photo-previous type="button" aria-label="上一张" title="上一张"></button>
+          <button class="tool-icon icon-next" data-photo-next type="button" aria-label="下一张" title="下一张"></button>
+        </div>
+      </div>
+    </footer>
+  </section>
+  <dialog id="viewer" class="viewer" aria-label="姿势详情"></dialog>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

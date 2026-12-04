@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "presets": [
+    { "id": "beginner", "label": "素人友好", "hint": "30 秒能摆好", "criteria": { "difficulty": [1] } },
+    { "id": "team-formations", "label": "多人站位", "hint": "四至六人的 50 套站位方案", "text": "多人站位", "criteria": { "peopleCount": ["group"] } },
+    { "id": "business-group", "label": "商务合影", "hint": "4 人及以上的商务团队", "criteria": { "peopleCount": ["group"], "peopleType": ["colleagues"], "clothing": ["suit", "business"] } },
+    { "id": "outdoor-group", "label": "户外合影", "hint": "4 人及以上，公园、山野、海边与步道", "criteria": { "peopleCount": ["group"], "scene": ["park", "nature", "seaside", "trail", "snowfield"] } },
+    { "id": "couple-outdoor", "label": "情侣·户外", "hint": "公园/海边/街头", "criteria": { "peopleCount": [2], "scene": ["park", "nature", "seaside", "street"] } },
+    { "id": "studio", "label": "棚拍三件套", "hint": "纯色墙 + 棚灯", "criteria": { "scene": ["indoor_studio", "wall"] } },
+    { "id": "backlit", "label": "海边逆光", "hint": "黄金时刻轮廓光", "criteria": { "lighting": ["backlight", "goldenHour"], "scene": ["seaside", "nature"] } },
+    { "id": "window", "label": "室内窗光", "hint": "居家/咖啡馆", "criteria": { "lighting": ["window"], "scene": ["indoor_home", "cafe", "hotel"] } },
+    { "id": "longlegs", "label": "显腿长", "hint": "低机位 + 前伸腿", "criteria": { "bodyFocus": ["longLegs"] } },
+    { "id": "street-night", "label": "街拍夜景", "hint": "霓虹 + 车流", "criteria": { "scene": ["street", "urban"], "timeOfDay": ["night"] } },
+    { "id": "seated", "label": "坐着也能拍", "hint": "咖啡馆/台阶/居家", "criteria": { "posture": ["sitting", "squatting", "kneeling"] } },
+    { "id": "inspiration", "label": "随便来点灵感", "hint": "不设条件", "criteria": {} }
+  ]
+}

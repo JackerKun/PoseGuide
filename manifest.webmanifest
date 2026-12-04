@@ -1,0 +1,26 @@
+{
+  "name": "PoseGuide · 人像摆姿库",
+  "short_name": "摆姿库",
+  "description": "摄影师的姿势库：17 维度检索、拍摄清单、摄像头实时姿势教练。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "categories": ["photo", "productivity", "lifestyle"],
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "assets/icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ],
+  "shortcuts": [
+    { "name": "随机来一个", "url": "./index.html?sort=random", "description": "现场救场：随机挑一个姿势" },
+    { "name": "拍摄清单", "url": "./reader.html", "description": "全屏翻看清单" },
+    { "name": "姿势教练", "url": "./coach.html", "description": "摄像头实时比对" }
+  ]
+}

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>拍摄清单 · PoseGuide</title>
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml" />
+  <script src="js/core/theme.js"></script>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/viewer.css" />
+</head>
+<body class="reader">
+  <section class="reader-board" id="reader-board" aria-labelledby="reader-board-title">
+    <header class="reader-board-header">
+      <a class="icon-btn" href="index.html" data-page-back aria-label="返回">‹</a>
+      <div>
+        <h1 id="reader-board-title">拍摄清单</h1>
+        <p id="reader-progress"></p>
+      </div>
+    </header>
+    <div class="reader-queue-scroll" id="reader-queue-scroll">
+      <ol class="reader-queue" id="reader-queue" aria-label="已选姿势"></ol>
+      <section class="reader-board-empty" id="empty" hidden>
+        <h2>清单还是空的</h2>
+        <p>在大图或详情里点「加入清单」，就能在这里安排拍摄顺序。</p>
+        <a class="btn primary" href="index.html" data-gallery-link="all">去挑姿势</a>
+      </section>
+    </div>
+    <footer class="reader-board-footer">
+      <button class="btn primary" id="reader-start" type="button" disabled>开始拍摄</button>
+    </footer>
+    <p class="visually-hidden" id="reader-change" role="status"></p>
+  </section>
+
+  <section id="reader-shoot" aria-label="现场拍摄" hidden>
+    <div class="reader-stage" id="stage">
+      <div class="reader-figure"><img id="img" alt="姿势参考" /></div>
+    </div>
+
+    <header class="reader-top" id="reader-camera-bar">
+      <button class="icon-btn" id="reader-back" type="button" aria-label="返回清单">‹</button>
+      <div style="text-align:center;min-width:0">
+        <div class="reader-title" id="title" aria-live="polite">拍摄清单</div>
+        <button class="reader-count" id="count" type="button" title="跳到清单中的姿势" aria-label="选择清单中的姿势"></button>
+      </div>
+      <div class="reader-top-actions">
+        <button class="chip" id="btn-skel" type="button" aria-pressed="false">骨架</button>
+      </div>
+    </header>
+
+    <div class="reader-bottom" id="bottom">
+      <div class="reader-tips" id="tips"></div>
+      <div class="reader-controls">
+        <button class="btn" id="prev" type="button" aria-label="上一张">‹ 上张</button>
+        <button class="btn" id="fav" type="button" aria-label="收藏" aria-pressed="false">♡</button>
+        <button class="btn primary" id="btn-done" type="button" aria-pressed="false" aria-label="标记已拍">已拍</button>
+        <button class="btn" id="btn-picker" type="button" aria-label="选择清单中的姿势">目录</button>
+        <button class="btn" id="next" type="button" aria-label="下一张">下张 ›</button>
+      </div>
+    </div>
+
+    <section class="reader-finished" id="reader-finished" aria-labelledby="reader-finished-title" hidden>
+      <h2 id="reader-finished-title">拍摄完成</h2>
+      <p id="reader-finished-count"></p>
+      <button class="btn primary" id="reader-finish-back" type="button">返回清单</button>
+    </section>
+  </section>
+
+  <nav class="tabbar" aria-label="主导航">
+    <a href="index.html" data-tab="all"><span class="ico">◫</span>浏览</a>
+    <a href="index.html?view=fav" data-tab="fav"><span class="ico">♥</span>收藏</a>
+    <a href="reader.html" data-tab="reader" aria-current="page"><span class="ico">☰</span>清单</a>
+    <a href="coach.html" id="coach" data-tab="coach"><span class="ico">◎</span>教练</a>
+  </nav>
+
+  <dialog id="reader-picker" class="reader-picker" aria-labelledby="reader-picker-title">
+    <header>
+      <h2 id="reader-picker-title">拍摄清单</h2>
+    </header>
+    <div id="reader-list" class="reader-list"></div>
+    <footer><button class="btn" id="close-picker" type="button">返回</button></footer>
+  </dialog>
+  <script type="module" src="js/reader.js"></script>
+</body>
+</html>

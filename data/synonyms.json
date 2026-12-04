@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "groups": [
+    { "canonical": "回眸", "aliases": ["回头", "侧脸回头", "扭头看镜头", "回头看", "over-the-shoulder"] },
+    { "canonical": "侧脸", "aliases": ["侧颜", "profile", "四分之三侧"] },
+    { "canonical": "坐姿", "aliases": ["坐着", "坐", "seated", "sitting"] },
+    { "canonical": "蹲姿", "aliases": ["蹲着", "蹲下", "squat"] },
+    { "canonical": "跪姿", "aliases": ["跪", "跪着", "下跪", "kneeling"] },
+    { "canonical": "躺姿", "aliases": ["躺着", "平躺", "侧躺", "lying"] },
+    { "canonical": "站姿", "aliases": ["站着", "站立", "standing"] },
+    { "canonical": "靠墙", "aliases": ["倚墙", "贴墙", "wall", "leaning"] },
+    { "canonical": "双手插兜", "aliases": ["手插口袋", "插兜", "手放口袋", "pockets"] },
+    { "canonical": "显腿长", "aliases": ["拉长腿", "腿显长", "九头身", "大长腿"] },
+    { "canonical": "显瘦", "aliases": ["瘦", "不显胖", "遮肉"] },
+    { "canonical": "逆光", "aliases": ["背光", "轮廓光", "backlight"] },
+    { "canonical": "剪影", "aliases": ["黑影", "轮廓照", "silhouette"] },
+    { "canonical": "情侣", "aliases": ["双人", "两个人", "CP", "couple"] },
+    { "canonical": "闺蜜", "aliases": ["好朋友", "姐妹", "friends"] },
+    { "canonical": "托腮", "aliases": ["手撑脸", "撑下巴", "扶脸"] },
+    { "canonical": "撩发", "aliases": ["拨头发", "摸头发", "头发"] },
+    { "canonical": "抱膝", "aliases": ["抱住膝盖", "膝盖抱起来"] },
+    { "canonical": "海边", "aliases": ["沙滩", "海岸", "seaside", "beach"] },
+    { "canonical": "窗光", "aliases": ["窗户光", "窗边光", "window light"] },
+    { "canonical": "复古", "aliases": ["港风", "胶片", "retro", "vintage"] },
+    { "canonical": "日系", "aliases": ["清透", "小清新", "清新", "fresh"] },
+    { "canonical": "夜景", "aliases": ["晚上", "霓虹", "night", "neon"] }
+  ]
+}

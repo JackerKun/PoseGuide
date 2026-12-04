@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>姿势教练 · PoseGuide</title>
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml" />
+  <script src="js/core/theme.js"></script>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/viewer.css" />
+  <link rel="stylesheet" href="css/coach.css" />
+</head>
+<body class="coach">
+  <div class="coach-app" data-source="idle">
+    <header class="coach-bar">
+      <a class="tool-icon icon-back" href="index.html" data-page-back aria-label="返回" title="返回"></a>
+      <div class="coach-ref">
+        <img id="ref-img" alt="" hidden />
+        <div class="t">
+          <strong id="ref-title">自由练习</strong>
+          <small id="ref-meta">未选参考姿势 · 只给通用建议</small>
+        </div>
+      </div>
+      <span class="coach-list-progress" id="coach-list-progress" role="status" hidden></span>
+    </header>
+
+    <section class="coach-stage" id="stage">
+      <video id="video" playsinline muted></video>
+      <canvas id="overlay"></canvas>
+
+      <div class="coach-score" id="score" data-level="none">
+        <span class="val" id="score-val">--</span>
+        <span class="lbl">匹配度</span>
+      </div>
+
+      <div class="coach-hint" id="hint">点下方「开始」并允许摄像头</div>
+
+      <div class="coach-loading" id="loading" role="status" hidden>
+        <span class="spinner"></span><span id="loading-text">准备中…</span>
+      </div>
+
+      <div class="coach-privacy" id="privacy">
+        <div class="coach-viewfinder">
+          <span class="tool-icon icon-coach" aria-hidden="true"></span>
+          <h2>准备取景</h2>
+          <p>画面仅在本机分析</p>
+        </div>
+        <p id="start-error" class="start-error" role="status"></p>
+      </div>
+
+      <input type="file" id="file" accept="image/*" capture="user" hidden />
+    </section>
+
+    <aside class="coach-panel">
+      <div class="coach-feedback">
+        <div class="part-bars" id="parts" hidden></div>
+        <div class="advice-list" id="advice"></div>
+        <section class="coach-group" id="group-guidance" aria-label="合影站位与动作" hidden>
+          <div class="group-formation">
+            <div><strong>站位</strong><span id="formation-text"></span></div>
+            <div><strong>间距</strong><span id="spacing-text"></span></div>
+          </div>
+          <ol class="group-roles" id="group-roles"></ol>
+          <section class="group-person" id="group-person" aria-labelledby="person-name" hidden>
+            <div class="group-role-head">
+              <strong id="person-name"></strong><span class="group-role-score" id="person-score"></span>
+            </div>
+            <p id="person-direction"></p>
+            <p id="person-advice" hidden></p>
+            <div class="group-person-actions">
+              <button class="btn sm" id="group-bind" type="button" aria-pressed="false">点人锁定</button>
+              <button class="btn sm" id="group-unlock" type="button" hidden>解锁</button>
+            </div>
+          </section>
+          <p class="group-binding-help" id="binding-help" role="status" hidden></p>
+        </section>
+      </div>
+    </aside>
+    <footer class="coach-controls">
+        <button class="tool-icon icon-reference" id="btn-pick" type="button" aria-label="换参考姿势">参考</button>
+        <button class="tool-icon icon-photo" id="btn-photo" type="button" aria-label="上传照片分析">照片</button>
+        <button class="tool-icon icon-camera" id="btn-cam" type="button" aria-label="开始识别">开始</button>
+        <button class="tool-icon icon-bone" id="opt-ghost" type="button" aria-pressed="true" aria-label="参考骨架">骨架</button>
+        <button class="tool-icon icon-mirror" id="opt-mirror" type="button" aria-pressed="true" aria-label="镜像">镜像</button>
+        <button class="tool-icon icon-shot" id="btn-shot" type="button" hidden>已拍</button>
+    </footer>
+  </div>
+
+  <nav class="tabbar" aria-label="主导航">
+    <a href="index.html" data-tab="all"><span class="ico">◫</span>浏览</a>
+    <a href="index.html?view=fav" data-tab="fav"><span class="ico">♥</span>收藏</a>
+    <a href="reader.html" data-tab="reader"><span class="ico">☰</span>清单</a>
+    <a href="coach.html" data-tab="coach" aria-current="page"><span class="ico">◎</span>教练</a>
+  </nav>
+
+  <dialog id="picker" class="viewer" style="width:min(620px,92vw)"></dialog>
+
+  <script type="module" src="js/coach.js"></script>
+</body>
+</html>
