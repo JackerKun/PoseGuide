@@ -51,3 +51,6 @@ node_modules/
 *.log
 *.tmp
 *.swp
+
+# iOS 应用工程
+!/ios/

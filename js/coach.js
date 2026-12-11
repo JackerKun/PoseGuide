@@ -42,6 +42,7 @@ const roleLocks = new Map();
 let engine = null;
 let overlay = null;
 let stream = null;
+let cameraFacing = 'environment';
 let running = false;
 let preparing = false;
 let cameraRequest = 0;
@@ -437,6 +438,9 @@ function bindEvents() {
     stopCamera();
     toast('已停止摄像头');
   });
+  $('#btn-switch-camera').addEventListener('click', () => {
+    startCamera(switchTarget());
+  });
   $('#btn-shot').addEventListener('click', markShot);
   $('#btn-photo').addEventListener('click', () => {
     toast('选择要分析的照片');
@@ -503,10 +507,19 @@ function loading(on, text = '', pct = 0) {
   if (on) $('#loading-text').textContent = pct ? `${text}（${Math.round(pct * 100)}%）` : text;
 }
 
-function errorText(e) {
+function switchTarget() {
+  return running && cameraFacing === 'user' ? 'environment' : 'user';
+}
+
+function cameraSide(facing) {
+  return facing === 'user' ? '前置' : '后置';
+}
+
+function errorText(e, facing) {
   const name = e?.name || '';
   if (name === 'NotAllowedError' || name === 'PermissionDeniedError') return '摄像头权限被拒绝：在地址栏的锁形图标里重新允许后刷新';
   if (name === 'NotFoundError' || name === 'DevicesNotFoundError') return '没有检测到摄像头设备';
+  if (name === 'OverconstrainedError' || name === 'ConstraintNotSatisfiedError') return `无法使用${cameraSide(facing)}摄像头`;
   if (name === 'NotReadableError' || name === 'TrackStartError') return '摄像头被其他应用占用，关掉再重试';
   if (name === 'SecurityError' || !navigator.mediaDevices) return '浏览器要求 HTTPS 或 localhost 才能用摄像头';
   return `启动失败：${e?.message || name || '未知错误'}`;
@@ -554,35 +567,61 @@ async function updateInference() {
   }
 }
 
-async function startCamera() {
-  if (running || preparing || advancing) return;
+async function connectCamera(facing, request, allowDefault) {
+  const size = { width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30 } };
+  const devices = navigator.mediaDevices;
+  let media;
+  try {
+    media = await devices.getUserMedia({ video: { ...size, facingMode: { exact: facing } }, audio: false });
+  } catch (error) {
+    // 桌面摄像头可能没有朝向信息，允许使用浏览器的默认设备。
+    const handheld = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)
+      || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
+    const unavailable = ['OverconstrainedError', 'ConstraintNotSatisfiedError', 'NotFoundError'].includes(error.name);
+    if (!allowDefault || facing !== 'environment' || handheld || !unavailable || request !== cameraRequest) throw error;
+    media = await devices.getUserMedia({ video: size, audio: false });
+  }
+  if (request !== cameraRequest) {
+    media.getTracks().forEach(track => track.stop());
+    return;
+  }
+  stream = media;
+  video.srcObject = stream;
+  video.muted = true;
+  video.playsInline = true;
+  await video.play();
+  if (request === cameraRequest) {
+    cameraFacing = media.getVideoTracks()[0]?.getSettings().facingMode || facing;
+  }
+}
+
+async function startCamera(facing = 'environment') {
+  if (preparing || advancing) return;
+  const previousFacing = running ? cameraFacing : null;
   const request = ++cameraRequest;
   preparing = true;
+  if (previousFacing) stopCamera();
   updateListProgress();
   $('#btn-cam').disabled = true;
   $('#start-error').textContent = '';
   setMediaControls();
-  toast('正在启动摄像头');
-  $('#hint').textContent = '正在准备…';
-  loading(true, '加载识别引擎…', 0.05);
+  toast(previousFacing ? '正在切换摄像头' : '正在启动摄像头');
+  setHint('正在准备…');
+  loading(true, engine ? '正在连接摄像头…' : '加载识别引擎…', engine ? 0 : 0.05);
   try {
     await ensureEngine();
     await syncInference(cameraInferenceMode());
     if (request !== cameraRequest) return;
     loading(true, '正在连接摄像头…');
-    const media = await navigator.mediaDevices.getUserMedia({
-      video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30 } },
-      audio: false
-    });
-    if (request !== cameraRequest) {
-      media.getTracks().forEach(track => track.stop());
-      return;
+    let message = previousFacing ? `已切换到${cameraSide(facing)}摄像头` : '摄像头已开启';
+    try {
+      await connectCamera(facing, request, !previousFacing);
+    } catch (error) {
+      if (!previousFacing || request !== cameraRequest) throw error;
+      stopCamera();
+      await connectCamera(previousFacing, request, true);
+      message = '切换失败，已恢复原摄像头';
     }
-    stream = media;
-    video.srcObject = stream;
-    video.muted = true;
-    video.playsInline = true;
-    await video.play();
     if (request !== cameraRequest) return;
 
     running = true;
@@ -591,17 +630,18 @@ async function startCamera() {
     lastRun = 0;
     lastScore = null;
     brightness = null;
+    lastBrightnessAt = 0;
     rules.reset();
     resetGroupFeedback();
     setMediaControls();
-    toast('摄像头已开启');
+    toast(message);
     $('#hint').textContent = groupReference ? '让大家按编号进入取景框'
       : refPose ? '尽量复制参考骨架的姿态' : '把整个人放进取景框';
     scheduleFrame();
   } catch (e) {
     if (request === cameraRequest) {
       stopCamera();
-      const message = errorText(e);
+      const message = errorText(e, facing);
       $('#start-error').textContent = message;
       toast(message);
     }
@@ -647,6 +687,11 @@ function setMediaControls() {
   $('#btn-cam').textContent = running ? '停止' : '开始';
   $('#btn-cam').classList.toggle('icon-stop', running);
   $('#btn-cam').setAttribute('aria-label', running ? '停止识别' : '开始识别');
+  const switchCamera = $('#btn-switch-camera');
+  const side = cameraSide(switchTarget());
+  switchCamera.disabled = preparing;
+  switchCamera.textContent = `切${side}`;
+  switchCamera.setAttribute('aria-label', `切换到${side}摄像头`);
   $('#btn-photo').textContent = photoImage ? '换照片' : '照片';
   $('#btn-photo').setAttribute('aria-label', photoImage ? '换一张照片分析' : '上传照片分析');
 }

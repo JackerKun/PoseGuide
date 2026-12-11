@@ -2,7 +2,7 @@
  * Service Worker：App Shell 预缓存 + 数据 SWR + 图片/模型 cache-first。
  * 换版本时只改 VERSION（会清掉旧缓存）。
  */
-const VERSION = 'pg-1.14.2';
+const VERSION = 'pg-1.14.3';
 
 const SHELL = [
   './',
